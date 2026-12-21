@@ -1,7 +1,9 @@
 mod cli;
+mod hasher;
 use clap::Parser;
 use cli::Cli;
 use walkdir::WalkDir;
+use std::path::Path;
 
 fn main() {
     let args = Cli::parse();
@@ -24,6 +26,8 @@ fn main() {
         let Some(parent_dir) = dest_path.parent() else {
             continue;
         };
+
+        println!("Hash: {:?}", hasher::calculate_hash(Path::new("./test_src/hello.txt")));
         std::fs::create_dir_all(parent_dir).expect("create file fail");
         std::fs::copy(entry.path(), &dest_path).expect("copy file fail");
     }
